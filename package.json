@@ -1,0 +1,25 @@
+{
+  "name": "tile-runs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tile Runs: an online shed-your-hand card game for family play, with ranked ladders, house rules and four bot levels",
+  "workspaces": [
+    "packages/rules",
+    "packages/server",
+    "packages/launcher-mock",
+    "packages/client"
+  ],
+  "scripts": {
+    "build": "npm run build -w @tileruns/rules && npm run build -w @tileruns/server && npm run build -w @tileruns/launcher-mock && npm run build -w @tileruns/client",
+    "test": "npm test -w @tileruns/rules && npm test -w @tileruns/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run build -w @tileruns/rules && concurrently -n launcher,server,client -c blue,green,magenta \"npm run dev -w @tileruns/launcher-mock\" \"npm run dev -w @tileruns/server\" \"npm run dev -w @tileruns/client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
